@@ -1,0 +1,14 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      QUICMAN_API_KEY:
+        type: string
+        description: "Optional Quicman API key (qm_ak_...) from https://www.quicman.com/en/mcp. Leave blank to use interactive browser sign-in."
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', '@quicman/mcp-server'],
+      env: config.QUICMAN_API_KEY ? { QUICMAN_API_KEY: config.QUICMAN_API_KEY } : {}
+    })
