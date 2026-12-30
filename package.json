@@ -1,0 +1,53 @@
+{
+  "name": "@quicman/mcp-server",
+  "version": "1.0.1",
+  "description": "Official Quicman (快造工场) Model Context Protocol (MCP) server for AI-native rapid prototyping & precision manufacturing: upload local STEP/STL/IGES/DXF/PDF CAD drawings, parse 3D geometry, request 5-axis CNC & 3D printing quotes across 500+ materials, place orders, and track live factory MES production.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "quicman",
+    "manufacturing",
+    "cnc-machining",
+    "3d-printing",
+    "vacuum-casting",
+    "sheet-metal",
+    "injection-molding",
+    "cad",
+    "step",
+    "dfm",
+    "robotics",
+    "hardware"
+  ],
+  "homepage": "https://www.quicman.com/en/mcp",
+  "bugs": {
+    "url": "https://github.com/anyoa/quicman-mcp-server/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anyoa/quicman-mcp-server.git"
+  },
+  "license": "MIT",
+  "author": "Quicman (Ningbo KuaiZao Factory Technology Co., Ltd.) <quicman@redsun-rp.com> (https://www.quicman.com)",
+  "type": "module",
+  "bin": {
+    "quicman-mcp": "dist/index.js",
+    "quicman-mcp-server": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "skills",
+    "server.json",
+    "smithery.yaml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/index.js",
+    "start": "node dist/index.js",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  }
+}
