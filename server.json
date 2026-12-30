@@ -1,0 +1,40 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "com.quicman/mcp-server",
+  "description": "Upload 3D/2D CAD drawings, run DFM checks, get 5-axis CNC & 3D printing quotes, place orders, and track factory MES production.",
+  "version": "1.0.1",
+  "repository": {
+    "url": "https://github.com/anyoa/quicman-mcp-server",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@quicman/mcp-server",
+      "version": "1.0.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "QUICMAN_API_KEY",
+          "description": "Optional revocable Quicman MCP API Key (qm_ak_...). If omitted, call quicman_login for 1-click browser authorization.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "QUICMAN_BASE_URL",
+          "description": "Quicman API gateway URL (defaults to https://www.quicman.com).",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.quicman.com/api/cms/mcp"
+    }
+  ]
+}
